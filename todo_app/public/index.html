@@ -5,8 +5,40 @@
   </head>
   <body style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
     <h1>Todo App</h1>
-    <img style="border-radius: 50px;" src="/img" />
+    <img style="border-radius: 10px; width: 200px; height: 200px;" src="/img" />
     <p>DevOps with Kubernetes 2026</p>
+    <div style="display: flex; flex-direction: row; gap: 8px;">
+      <input id="input-todo" type="text" maxlength="140" />
+      <button id="send-todo" type="button">Send</button>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 4px;" id="todo-list">
+    </div>
+
+    <script>
+      function renderTodoList(list) {
+        document.querySelector('#todo-list').innerHTML = list
+          .map(item => `<div style="background-color: rgb(249 249 249); padding: 10px; border-left: 4px solid green;">${item}</div>`)
+          .join('');
+      }
+
+      let todoList = [
+        'Learn Kubernetes basics',
+        'Deploy application to cluster',
+        'Configure persistent volumes'
+      ];
+      renderTodoList(todoList);
+      
+      document.querySelector('#send-todo').addEventListener('click', (event) => {
+        const todo = document.querySelector('#input-todo').value;
+        if (todo) {
+          todoList = [...todoList, todo];
+
+          renderTodoList(todoList);
+
+          document.querySelector('#input-todo').value = '';
+        }
+      })
+    </script>
   </body>
 </html>
 
