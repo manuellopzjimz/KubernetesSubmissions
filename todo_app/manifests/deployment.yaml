@@ -12,9 +12,16 @@ spec:
       labels:
         app: todo-app
     spec:
+      volumes: 
+        - name: todo-app-volume
+          persistentVolumeClaim:
+            claimName: todo-app-claim
       containers:
         - name: todo-app
-          image: manulopez/todo_app:1.5
+          image: manulopez/todo_app:1.12
+          volumeMounts:
+            - name: todo-app-volume
+              mountPath: /app/images
           env:
           - name: PORT
             value: '3000'
