@@ -12,13 +12,9 @@ spec:
       labels:
         app: log-output
     spec:
-      volumes: 
-        - name: shared-logs
-          persistentVolumeClaim:
-            claimName: count-claim
       containers:
         - name: log-output
-          image: manulopez/log_output:1.11
-          volumeMounts:
-            - name: shared-logs
-              mountPath: /app/files
+          image: manulopez/log_output:2.1
+          env:
+            - name: PING_PONG_HOST
+              value: "ping-pong-svc:2346"
